@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jain's Classes | Pre-School Classes in Pune — Online &amp; Offline</title>
+<meta name="description" content="Jain's Classes by Kavita Jain Ma'am — Fun, easy and interactive Pre-School classes in Pune. Online & Offline. Smart methods, happy little learners!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --cream:#FFFBF1;
+    --cream-2:#FFF3E2;
+    --yellow:#FFD166;
+    --yellow-dark:#F6B93B;
+    --blue:#5FC9EE;
+    --blue-light:#E4F7FD;
+    --pink:#FF8FAB;
+    --pink-light:#FFEAF0;
+    --mint:#7FE3C6;
+    --mint-light:#E6FBF4;
+    --purple:#C7A4F7;
+    --purple-light:#F4ECFE;
+    --brown:#5A4632;
+    --brown-soft:#9C8770;
+    --white:#FFFFFF;
+    --accent:var(--pink);
+    --accent-light:var(--pink-light);
+    --radius:22px;
+    --shadow: 0 10px 28px rgba(120, 90, 60, 0.14);
+    --shadow-sm: 0 4px 12px rgba(120, 90, 60, 0.10);
+  }
+
+  [data-theme="pink"]{--accent:var(--pink); --accent-light:var(--pink-light);}
+  [data-theme="blue"]{--accent:var(--blue); --accent-light:var(--blue-light);}
+  [data-theme="mint"]{--accent:var(--mint); --accent-light:var(--mint-light);}
+  [data-theme="purple"]{--accent:var(--purple); --accent-light:var(--purple-light);}
+
+  body.big-text{font-size:1.16em;}
+  body.night-mode{ --cream:#3A3147; --cream-2:#453B57; --brown:#FBF6FF; --brown-soft:#D9CCEC; --white:#4C4262; --blue-light:#4B5170; --pink-light:#5A3F52; --mint-light:#3E5A56; --purple-light:#4A3E63; }
+  body.night-mode .logo, body.night-mode h1, body.night-mode h2, body.night-mode h3{color:#FFE9C7;}
+  body.night-mode .site-header{background:rgba(58,49,71,0.9);}
+  body.night-mode .topbar{background:#2E2740;}
+
+  /* ============ RESET ============ */
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+    line-height:1.65;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  h1,h2,h3,h4{font-family:'Baloo 2', sans-serif; color:var(--brown); line-height:1.25;}
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{padding:64px 0; position:relative;}
+  ul{list-style:none;}
+
+  :focus-visible{outline:3px dashed var(--accent); outline-offset:3px; border-radius:6px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--accent); color:#fff;
+    padding:10px 18px; border-radius:0 0 12px 0; font-family:'Baloo 2',sans-serif; z-index:200;
+  }
+  .skip-link:focus{left:0;}
+
+  /* ============ BUTTON BASE ============ */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+    padding:14px 28px; border-radius:50px; border:none; cursor:pointer;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:1rem;
+    text-decoration:none; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn:active{transform:translateY(0) scale(.97);}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:var(--shadow);}
+  .btn-outline{background:var(--white); color:var(--brown); border:2px solid var(--accent); box-shadow:var(--shadow-sm);}
+  .btn-sm{padding:10px 18px; font-size:.9rem;}
+  .btn-round{padding:12px; width:48px; height:48px; border-radius:50%;}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    background:var(--brown); color:#fff; font-family:'Baloo 2',sans-serif; font-size:.85rem;
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:8px 24px; display:flex; gap:18px; flex-wrap:wrap;
+    justify-content:center;
+  }
+  .topbtn{color:#fff; text-decoration:none; display:flex; align-items:center; gap:6px; opacity:.95; transition:opacity .2s;}
+  .topbtn:hover{opacity:1; text-decoration:underline;}
+
+  /* ============ HEADER / NAV ============ */
+  .site-header{
+    position:sticky; top:0; z-index:100; background:rgba(255,251,241,0.92);
+    backdrop-filter:blur(8px); box-shadow:0 2px 10px rgba(120,90,60,0.08);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px; display:flex;
+    align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.5rem; color:var(--brown);
+    display:flex; align-items:center; gap:8px; text-decoration:none;
+  }
+  .nav-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .nav-links a{
+    text-decoration:none; font-family:'Baloo 2',sans-serif; font-weight:600;
+    color:var(--brown); font-size:.98rem; padding:6px 4px; border-bottom:3px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-links a:hover{border-color:var(--accent); color:var(--accent);}
+  .menu-toggle{
+    display:none; font-size:1.5rem; background:var(--accent-light); border:none;
+    width:46px; height:46px; border-radius:14px; cursor:pointer; color:var(--brown);
+  }
+  @media (max-width:880px){
+    .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0; background:var(--cream);
+      flex-direction:column; padding:18px 24px; gap:14px; box-shadow:0 8px 16px rgba(0,0,0,0.08);
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+  }
+
+  /* ============ DECORATIVE SHAPES ============ */
+  .float-shape{position:absolute; pointer-events:none; opacity:.85; z-index:0;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-18px) rotate(8deg);}}
+  @keyframes spin-slow{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+
+  /* ============ HERO ============ */
+  .hero{
+    padding-top:56px; padding-bottom:90px; overflow:hidden;
+    background:linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; position:relative; z-index:2;
+  }
+  @media (max-width:880px){.hero-inner{grid-template-columns:1fr; text-align:center;}}
+  .tag-pill{
+    display:inline-block; background:var(--accent-light); color:var(--brown);
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem;
+    padding:8px 18px; border-radius:50px; margin-bottom:18px; border:2px dashed var(--accent);
+  }
+  .hero h1{font-size:clamp(2.2rem, 5vw, 3.4rem); margin-bottom:18px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lead{font-size:1.15rem; color:var(--brown-soft); max-width:520px; margin-bottom:28px;}
+  @media (max-width:880px){.hero p.lead{margin:0 auto 28px;}}
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px;}
+  @media (max-width:880px){.hero-ctas{justify-content:center;}}
+
+  .theme-picker{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  @media (max-width:880px){.theme-picker{justify-content:center;}}
+  .theme-picker span{font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700;}
+  .theme-dot{
+    width:34px; height:34px; border-radius:50%; border:3px solid #fff; cursor:pointer;
+    box-shadow:0 0 0 2px rgba(0,0,0,0.06); transition:transform .2s;
+  }
+  .theme-dot:hover{transform:scale(1.15);}
+  .theme-dot.active{box-shadow:0 0 0 3px var(--brown);}
+  .theme-dot.pink{background:var(--pink);}
+  .theme-dot.blue{background:var(--blue);}
+  .theme-dot.mint{background:var(--mint);}
+  .theme-dot.purple{background:var(--purple);}
+
+  /* hero illustration */
+  .hero-art{position:relative; height:420px;}
+  .balloon{width:70px; height:86px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; animation:floaty 6s ease-in-out infinite;}
+  .star-shape{font-size:2.6rem; animation:floaty 5s ease-in-out infinite;}
+  .abc-block{
+    width:64px; height:64px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.6rem; color:#fff; box-shadow:var(--shadow-sm);
+    animation:floaty 7s ease-in-out infinite;
+  }
+  .hero-cloud{
+    position:absolute; background:#fff; border-radius:50%;
+  }
+  .hero-sun-big{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:200px; height:200px; border-radius:50%;
+    background:repeating-conic-gradient(var(--yellow) 0deg 14deg, var(--yellow-dark) 14deg 28deg);
+    animation:spin-slow 40s linear infinite;
+    box-shadow:var(--shadow);
+  }
+  .hero-sun-big::after{
+    content:''; position:absolute; inset:22px; border-radius:50%; background:var(--yellow);
+  }
+  .hero-sun-face{position:absolute; inset:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;}
+  .hero-sun-face .eyes{display:flex; gap:24px; margin-bottom:10px;}
+  .hero-sun-face .eyes span{width:14px; height:14px; background:var(--brown); border-radius:50%; display:block;}
+  .hero-sun-face .smile{width:54px; height:28px; border:6px solid var(--brown); border-top:none; border-radius:0 0 60px 60px;}
+
+  /* ============ WAVE DIVIDER ============ */
+  .divider{display:block; width:100%; height:60px; line-height:0; margin-bottom:-1px;}
+  .divider svg{display:block; width:100%; height:100%;}
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head{text-align:center; max-width:680px; margin:0 auto 48px;}
+  .section-head .tag-pill{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.8rem, 4vw, 2.6rem); margin-bottom:12px;}
+  .section-head p{color:var(--brown-soft); font-size:1.05rem;}
+
+  /* ============ ABOUT ============ */
+  .about{background:var(--blue-light);}
+  .about-grid{display:grid; grid-template-columns:320px 1fr; gap:48px; align-items:center;}
+  @media (max-width:880px){.about-grid{grid-template-columns:1fr; text-align:center;}}
+
+  .avatar-wrap{display:flex; justify-content:center;}
+  .avatar{
+    width:280px; height:320px; position:relative;
+  }
+  .avatar .avatar-bg{
+    position:absolute; inset:0; background:var(--purple-light); border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
+  }
+  .avatar .hair{
+    position:absolute; top:18px; left:50%; transform:translateX(-50%); width:170px; height:130px;
+    background:#5A3A2C; border-radius:50% 50% 40% 40% / 60% 60% 40% 40%; z-index:1;
+  }
+  .avatar .face{
+    position:absolute; top:60px; left:50%; transform:translateX(-50%); width:130px; height:130px;
+    background:#F7CBA4; border-radius:50%; z-index:2;
+  }
+  .avatar .eyes{position:absolute; top:108px; left:50%; transform:translateX(-50%); display:flex; gap:30px; z-index:3;}
+  .avatar .eyes span{width:10px; height:10px; background:#4A3120; border-radius:50%; display:block;}
+  .avatar .smile{
+    position:absolute; top:128px; left:50%; transform:translateX(-50%); width:46px; height:22px;
+    border:5px solid #C2557A; border-top:none; border-radius:0 0 50px 50px; z-index:3;
+  }
+  .avatar .cheeks{position:absolute; top:118px; left:50%; transform:translateX(-50%); display:flex; gap:78px; z-index:3;}
+  .avatar .cheeks span{width:18px; height:10px; background:#FF8FAB; border-radius:50%; opacity:.6;}
+  .avatar .body{
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%); width:220px; height:140px;
+    background:var(--accent); border-radius:60px 60px 0 0; z-index:1;
+  }
+  .avatar .scarf{
+    position:absolute; bottom:140px; left:50%; transform:translateX(-50%); width:120px; height:30px;
+    background:var(--yellow); border-radius:20px; z-index:2;
+  }
+  .avatar .bindi{position:absolute; top:84px; left:50%; transform:translateX(-50%); width:8px; height:8px; background:#D6336C; border-radius:50%; z-index:3;}
+
+  .about-text h2{margin-bottom:14px;}
+  .about-text p{color:var(--brown-soft); margin-bottom:16px;}
+  .about-extra{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .about-extra.open{max-height:400px;}
+  .read-more-btn{margin-top:6px;}
+
+  /* ============ APPROACH (TABS + ACCORDION) ============ */
+  .approach{background:var(--cream);}
+  .tabs{display:flex; justify-content:center; gap:14px; margin-bottom:36px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:1.05rem; padding:14px 30px;
+    border-radius:50px; border:2px solid var(--accent); background:#fff; color:var(--brown); cursor:pointer;
+    transition:all .2s;
+  }
+  .tab-btn.active{background:var(--accent); color:#fff; box-shadow:var(--shadow-sm);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block; animation:fadeIn .4s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .accordion{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:14px;}
+  .accordion-item{
+    background:#fff; border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden;
+    border:2px solid var(--accent-light);
+  }
+  .accordion-header{
+    width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:18px 22px; background:none; border:none; cursor:pointer; text-align:left;
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:1.05rem; color:var(--brown);
+  }
+  .accordion-header .icon{font-size:1.4rem; transition:transform .3s; flex-shrink:0;}
+  .accordion-item.open .accordion-header .icon{transform:rotate(45deg);}
+  .accordion-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .accordion-item.open .accordion-body{max-height:240px;}
+  .accordion-body p{padding:0 22px 20px; color:var(--brown-soft);}
+
+  /* ============ PROGRAMS ============ */
+  .programs{background:var(--mint-light);}
+  .program-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:24px;}
+  .program-card{
+    background:#fff; border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-sm);
+    border-top:8px solid var(--accent); transition:transform .25s, box-shadow .25s;
+  }
+  .program-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .program-card .age{
+    display:inline-block; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.85rem;
+    background:var(--accent-light); padding:5px 14px; border-radius:50px; margin-bottom:12px;
+  }
+  .program-card h3{margin-bottom:10px;}
+  .program-card p{color:var(--brown-soft); font-size:.96rem; margin-bottom:14px;}
+  .program-extra{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .program-extra.open{max-height:220px;}
+  .program-extra p{font-size:.92rem; padding-top:8px; border-top:1px dashed var(--accent-light);}
+
+  /* ============ ACTIVITIES ============ */
+  .activities{background:var(--cream);}
+  .filter-bar{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:36px;}
+  .filter-btn{
+    font-family:'Baloo 2',sans-serif; font-weight:600; font-size:.92rem; padding:10px 20px;
+    border-radius:50px; border:2px solid var(--accent-light); background:#fff; cursor:pointer; transition:all .2s;
+  }
+  .filter-btn.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .gallery-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:22px;}
+  .gallery-card{
+    background:#fff; border-radius:var(--radius); padding:24px; text-align:center; box-shadow:var(--shadow-sm);
+    position:relative; transition:transform .25s;
+  }
+  .gallery-card:hover{transform:translateY(-5px);}
+  .gallery-card .emoji{font-size:2.6rem; margin-bottom:10px;}
+  .gallery-card h4{font-size:1.05rem; margin-bottom:6px;}
+  .gallery-card p{font-size:.88rem; color:var(--brown-soft);}
+  .fav-btn{
+    position:absolute; top:14px; right:14px; background:var(--cream); border:none; border-radius:50%;
+    width:38px; height:38px; font-size:1.1rem; cursor:pointer; transition:transform .2s, background .2s;
+  }
+  .fav-btn.active{background:var(--accent-light); transform:scale(1.15);}
+
+  /* ============ SCHEDULE ============ */
+  .schedule{background:var(--purple-light);}
+  .day-tabs{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:30px;}
+  .day-btn{
+    font-family:'Baloo 2',sans-serif; font-weight:700; padding:12px 22px; border-radius:50px;
+    border:2px solid var(--accent); background:#fff; cursor:pointer; transition:all .2s;
+  }
+  .day-btn.active{background:var(--accent); color:#fff;}
+  .schedule-display{
+    max-width:640px; margin:0 auto; background:#fff; border-radius:var(--radius); padding:32px;
+    text-align:center; box-shadow:var(--shadow-sm); min-height:120px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:8px;
+  }
+  .schedule-display h3{font-size:1.3rem;}
+  .schedule-display p{color:var(--brown-soft);}
+  .schedule-note{text-align:center; font-family:'Caveat',cursive; font-size:1.15rem; margin-top:16px; color:var(--brown-soft);}
+
+  /* ============ REVIEWS / CAROUSEL ============ */
+  .reviews{background:var(--cream);}
+  .carousel{max-width:700px; margin:0 auto; position:relative;}
+  .carousel-track-wrap{overflow:hidden; border-radius:var(--radius);}
+  .carousel-track{display:flex; transition:transform .45s ease;}
+  .testimonial-card{
+    min-width:100%; background:#fff; padding:36px; text-align:center; box-shadow:var(--shadow-sm);
+    box-sizing:border-box;
+  }
+  .testimonial-card .quote{font-size:1.05rem; color:var(--brown); margin-bottom:18px; font-style:italic;}
+  .testimonial-card .person{font-family:'Baloo 2',sans-serif; font-weight:700; color:var(--accent);}
+  .testimonial-card .role{font-size:.85rem; color:var(--brown-soft); margin-bottom:14px;}
+  .like-btn{
+    border:2px solid var(--accent-light); background:#fff; border-radius:50px; padding:8px 18px;
+    cursor:pointer; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.9rem; transition:all .2s;
+  }
+  .like-btn.liked{background:var(--accent-light); border-color:var(--accent);}
+  .carousel-controls{display:flex; justify-content:center; align-items:center; gap:18px; margin-top:22px;}
+  .carousel-btn{
+    background:var(--accent); color:#fff; border:none; width:46px; height:46px; border-radius:50%;
+    font-size:1.2rem; cursor:pointer; transition:transform .2s; box-shadow:var(--shadow-sm);
+  }
+  .carousel-btn:hover{transform:scale(1.1);}
+  .carousel-dots{display:flex; gap:10px;}
+  .dot{width:12px; height:12px; border-radius:50%; background:var(--accent-light); border:none; cursor:pointer; transition:all .2s;}
+  .dot.active{background:var(--accent); transform:scale(1.25);}
+
+  /* ============ FAQ ============ */
+  .faq{background:var(--blue-light);}
+
+  /* ============ RATING ============ */
+  .rating-section{background:var(--cream); text-align:center;}
+  .stars{display:flex; justify-content:center; gap:10px; margin:20px 0;}
+  .star-btn{
+    background:none; border:none; font-size:2.4rem; cursor:pointer; color:var(--brown-soft);
+    transition:transform .15s, color .15s;
+  }
+  .star-btn:hover{transform:scale(1.2);}
+  .star-btn.selected{color:var(--yellow-dark);}
+  .rating-message{font-family:'Caveat',cursive; font-size:1.4rem; min-height:32px; color:var(--accent);}
+
+  /* ============ CONTACT ============ */
+  .contact{background:var(--mint-light);}
+  .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:48px;}
+  @media (max-width:880px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-form{background:#fff; padding:32px; border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block; font-family:'Baloo 2',sans-serif; font-weight:700; margin-bottom:6px; font-size:.95rem;}
+  .form-group input, .form-group textarea{
+    width:100%; padding:12px 16px; border-radius:14px; border:2px solid var(--accent-light);
+    font-family:'Quicksand',sans-serif; font-size:1rem; background:var(--cream); color:var(--brown);
+    transition:border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus{border-color:var(--accent); outline:none;}
+  .form-msg{margin-top:12px; font-family:'Baloo 2',sans-serif; font-weight:700; color:var(--accent); min-height:24px;}
+
+  .info-card{background:#fff; padding:32px; border-radius:var(--radius); box-shadow:var(--shadow-sm); margin-bottom:24px;}
+  .info-row{display:flex; align-items:flex-start; gap:14px; margin-bottom:18px;}
+  .info-row .ico{
+    width:46px; height:46px; border-radius:14px; background:var(--accent-light); display:flex;
+    align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;
+  }
+  .info-row h4{font-size:1rem; margin-bottom:2px;}
+  .info-row p{color:var(--brown-soft); font-size:.95rem;}
+  .quick-actions{display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--brown); color:#FFF6E9; padding:56px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:32px;}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-logo{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.4rem; margin-bottom:10px;}
+  footer h4{color:#FFE9C7; margin-bottom:14px; font-size:1.05rem;}
+  .footer-links{display:flex; flex-direction:column; gap:10px;}
+  .footer-links a{color:#FFF6E9; text-decoration:none; font-size:.95rem; opacity:.85; transition:opacity .2s;}
+  .footer-links a:hover{opacity:1; text-decoration:underline;}
+  .footer-links button{
+    background:none; border:none; color:#FFF6E9; opacity:.85; cursor:pointer; font-size:.95rem;
+    font-family:'Quicksand',sans-serif; text-align:left; padding:0; transition:opacity .2s;
+  }
+  .footer-links button:hover{opacity:1; text-decoration:underline;}
+  .social-icons{display:flex; gap:12px;}
+  .social-btn{
+    width:46px; height:46px; border-radius:50%; background:rgba(255,255,255,0.12); border:none;
+    color:#fff; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    text-decoration:none; transition:background .2s, transform .2s;
+  }
+  .social-btn:hover{background:var(--accent); transform:translateY(-3px);}
+  .footer-bottom{text-align:center; font-size:.85rem; opacity:.75; padding-top:20px; border-top:1px solid rgba(255,255,255,0.12);}
+
+  /* ============ FLOATING TOOLS ============ */
+  .floating-tools{
+    position:fixed; bottom:24px; left:24px; display:flex; flex-direction:column; gap:10px; z-index:90;
+  }
+  .tool-btn{
+    width:50px; height:50px; border-radius:50%; background:#fff; border:2px solid var(--accent);
+    color:var(--brown); font-size:1.2rem; cursor:pointer; box-shadow:var(--shadow-sm);
+    display:flex; align-items:center; justify-content:center; transition:transform .2s;
+  }
+  .tool-btn.active{background:var(--accent); color:#fff;}
+  .tool-btn:hover{transform:scale(1.08);}
+
+  /* ============ MASCOT ============ */
+  .mascot{position:fixed; bottom:24px; right:24px; z-index:90; display:flex; flex-direction:column; align-items:flex-end; gap:10px;}
+  .mascot-bubble{
+    background:#fff; border:2px solid var(--accent); border-radius:18px; padding:10px 16px;
+    font-family:'Caveat',cursive; font-size:1.15rem; font-weight:700; box-shadow:var(--shadow-sm);
+    max-width:220px; text-align:center; opacity:0; transform:translateY(10px); transition:all .25s;
+  }
+  .mascot-bubble.show{opacity:1; transform:translateY(0);}
+  .mascot-btn{
+    width:70px; height:70px; border-radius:50%; border:none; cursor:pointer;
+    background:repeating-conic-gradient(var(--yellow) 0deg 14deg, var(--yellow-dark) 14deg 28deg);
+    box-shadow:var(--shadow); position:relative; animation:floaty 4s ease-in-out infinite;
+  }
+  .mascot-btn::after{content:''; position:absolute; inset:10px; border-radius:50%; background:var(--yellow);}
+  .mascot-face{position:absolute; inset:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;}
+  .mascot-face .eyes{display:flex; gap:12px; margin-bottom:4px;}
+  .mascot-face .eyes span{width:7px; height:7px; background:var(--brown); border-radius:50%; display:block;}
+  .mascot-face .smile{width:24px; height:12px; border:4px solid var(--brown); border-top:none; border-radius:0 0 30px 30px;}
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; top:24px; right:24px; background:var(--brown); color:#fff; padding:14px 22px;
+    border-radius:14px; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.95rem;
+    box-shadow:var(--shadow); z-index:200; transform:translateX(120%); transition:transform .35s ease;
+  }
+  .toast.show{transform:translateX(0);}
+
+  .eyebrow-note{text-align:center; font-family:'Caveat',cursive; font-size:1.15rem; color:var(--brown-soft); margin-top:10px;}
+</style>
+</head>
+<body data-theme="pink">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbtn" href="tel:+918421498578">📞 +91 84214 98578</a>
+    <a class="topbtn" href="https://wa.me/918421498578" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+    <a class="topbtn" href="mailto:kavitaoswal88@gmail.com">✉️ kavitaoswal88@gmail.com</a>
+    <span class="topbtn">📍 Pune • Online &amp; Offline</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="#home" class="logo">🎈 Jain's Classes</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#programs">Programs</a>
+      <a href="#activities">Activities</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="tag-pill">🎒 Pre-School Classes • Online &amp; Offline • Pune</span>
+        <h1>Where Little Learners <span>Begin Big!</span> 🌈</h1>
+        <p class="lead">Jain's Classes makes early learning easy, fun and full of smiles — with smart teaching methods and interactive sessions led by Kavita Jain Ma'am.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">📅 Book a Free Demo Class</a>
+          <a href="tel:+918421498578" class="btn btn-outline">📞 Call Ma'am Now</a>
+        </div>
+        <div class="theme-picker">
+          <span>Pick a colour you like:</span>
+          <button class="theme-dot pink active" data-theme="pink" aria-label="Pink theme" aria-pressed="true"></button>
+          <button class="theme-dot blue" data-theme="blue" aria-label="Blue theme" aria-pressed="false"></button>
+          <button class="theme-dot mint" data-theme="mint" aria-label="Mint theme" aria-pressed="false"></button>
+          <button class="theme-dot purple" data-theme="purple" aria-label="Purple theme" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-cloud" style="width:120px; height:60px; top:10px; left:10px; opacity:.7;"></div>
+        <div class="hero-cloud" style="width:80px; height:40px; top:40px; left:90px; opacity:.5;"></div>
+        <div class="hero-sun-big">
+          <div class="hero-sun-face">
+            <div class="eyes"><span></span><span></span></div>
+            <div class="smile"></div>
+          </div>
+        </div>
+        <div class="float-shape balloon" style="background:var(--pink); top:30px; right:30px;"></div>
+        <div class="float-shape balloon" style="background:var(--blue); top:160px; right:90px; width:50px; height:62px; animation-delay:1s;"></div>
+        <div class="float-shape star-shape" style="top:240px; left:10px;">⭐</div>
+        <div class="float-shape star-shape" style="top:60px; left:200px; animation-delay:2s;">✨</div>
+        <div class="float-shape abc-block" style="background:var(--mint); bottom:30px; left:40px;">A</div>
+        <div class="float-shape abc-block" style="background:var(--purple); bottom:70px; right:10px; animation-delay:1.4s;">1</div>
+        <div class="float-shape abc-block" style="background:var(--blue); bottom:0; left:160px; animation-delay:.7s;">B</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--blue-light);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="avatar-wrap">
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-bg"></div>
+          <div class="body"></div>
+          <div class="scarf"></div>
+          <div class="hair"></div>
+          <div class="face"></div>
+          <div class="bindi"></div>
+          <div class="eyes"><span></span><span></span></div>
+          <div class="cheeks"><span></span><span></span></div>
+          <div class="smile"></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="tag-pill">👩‍🏫 Meet Your Teacher</span>
+        <h2>Kavita Jain Ma'am</h2>
+        <p>Kavita Jain (Ma'am) is a caring preschool educator based in Pune, dedicated to giving young children a warm, joyful start to their learning journey. With patience, creativity and a genuine love for teaching, every class with Ma'am feels like playtime — while gently building the skills children need for school and life.</p>
+        <div class="about-extra" id="aboutExtra">
+          <p>Classes are designed to be easy to follow, using smart and simple methods that help children grasp new ideas through stories, songs, movement and hands-on play. Whether your child joins online or attends in person in Pune, the goal stays the same: confident, curious and happy little learners. Ma'am believes every child learns at their own pace, and takes the time to understand each child's personality and needs.</p>
+        </div>
+        <button class="btn btn-outline btn-sm read-more-btn" id="readMoreBtn" aria-expanded="false">Read More 👇</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--cream);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,0 480,90 720,50 C960,10 1200,70 1440,30 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ APPROACH ============ -->
+  <section id="approach" class="approach">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">🌟 How We Teach</span>
+        <h2>Our Teaching Approach</h2>
+        <p>Easy teaching, smart methods — designed especially for little minds. Choose the mode that works best for your family.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="online" role="tab" aria-selected="true">💻 Online Classes</button>
+        <button class="tab-btn" data-tab="offline" role="tab" aria-selected="false">🏫 Offline Classes (Pune)</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="online">
+        <div class="accordion">
+          <div class="accordion-item open">
+            <button class="accordion-header"><span>🎥 Live &amp; Interactive Sessions</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Classes are conducted over live video calls, so children can see, hear and interact with Ma'am in real time — just like a real classroom, from the comfort of home.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>🖼️ Fun Visual Learning</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Colourful slides, flashcards, rhymes and short videos keep little learners engaged and make new ideas easy to understand.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>⏱️ Short &amp; Screen-Friendly</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Online sessions are kept short and lively, with movement breaks, songs and activities — mindful of screen time for young children.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>👨‍👩‍👧 Parent Updates</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Parents are kept in the loop with simple updates after class, so they know what their child enjoyed and learned that day.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="offline">
+        <div class="accordion">
+          <div class="accordion-item open">
+            <button class="accordion-header"><span>🖐️ Hands-On Activities</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>In-person classes in Pune include plenty of hands-on play, craft and movement activities that help children learn by doing.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>🤝 Social Learning</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Children get to interact, share and play with other little learners, building important social and emotional skills.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>🔄 Playful Routine</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>Each class follows a simple, comforting routine — circle time, activity time, story time and play — so children feel secure and know what to expect.</p></div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header"><span>💛 Personal Attention</span><span class="icon">＋</span></button>
+            <div class="accordion-body"><p>With small group sizes, Ma'am gives each child gentle, individual attention and encouragement.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--mint-light);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ PROGRAMS ============ -->
+  <section id="programs" class="programs">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">🎒 Our Programs</span>
+        <h2>Pre-School Classes for Every Little Step</h2>
+        <p>Designed around your child's age and stage of growth — easy, joyful and age-appropriate.</p>
+      </div>
+      <div class="program-grid">
+
+        <div class="program-card">
+          <span class="age">1.5 – 2.5 years</span>
+          <h3>Playgroup</h3>
+          <p>A gentle introduction to a classroom-like environment, focusing on comfort, simple routines and sensory play.</p>
+          <button class="btn btn-outline btn-sm program-toggle" aria-expanded="false">Know More 👀</button>
+          <div class="program-extra"><p>Focus areas include settling in happily, basic communication, exploring colours, shapes and sounds through play, and building early social habits like sharing and listening.</p></div>
+        </div>
+
+        <div class="program-card">
+          <span class="age">2.5 – 3.5 years</span>
+          <h3>Nursery</h3>
+          <p>Building on early foundations with more structured fun, helping children grow in confidence and curiosity.</p>
+          <button class="btn btn-outline btn-sm program-toggle" aria-expanded="false">Know More 👀</button>
+          <div class="program-extra"><p>Focus areas include vocabulary building, recognising letters and numbers through play, fine motor activities like holding crayons, and group participation.</p></div>
+        </div>
+
+        <div class="program-card">
+          <span class="age">3.5 – 4.5 years</span>
+          <h3>LKG</h3>
+          <p>A step up with more interactive learning, encouraging independence and stronger concept understanding.</p>
+          <button class="btn btn-outline btn-sm program-toggle" aria-expanded="false">Know More 👀</button>
+          <div class="program-extra"><p>Focus areas include early reading and writing readiness, number concepts, creative expression and following multi-step instructions.</p></div>
+        </div>
+
+        <div class="program-card">
+          <span class="age">4.5 – 5.5 years</span>
+          <h3>UKG</h3>
+          <p>Preparing children for primary school with confidence, strong basics and a love for learning.</p>
+          <button class="btn btn-outline btn-sm program-toggle" aria-expanded="false">Know More 👀</button>
+          <div class="program-extra"><p>Focus areas include reading and writing practice, number skills, general awareness, and developing focus, discipline and independence for the next step in school.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--cream);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,0 480,90 720,50 C960,10 1200,70 1440,30 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ ACTIVITIES ============ -->
+  <section id="activities" class="activities">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">🎉 Fun in Class</span>
+        <h2>Fun &amp; Interactive Activities</h2>
+        <p>A peek into the kind of fun that makes learning unforgettable — both online and offline!</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">✨ All</button>
+        <button class="filter-btn" data-filter="craft">🎨 Art &amp; Craft</button>
+        <button class="filter-btn" data-filter="songs">🎵 Songs &amp; Rhymes</button>
+        <button class="filter-btn" data-filter="stories">📖 Stories</button>
+        <button class="filter-btn" data-filter="games">🧩 Games &amp; Puzzles</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card" data-cat="craft">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🖌️</div>
+          <h4>Colourful Painting Fun</h4>
+          <p>Exploring colours and creativity with hands-on painting.</p>
+        </div>
+        <div class="gallery-card" data-cat="craft">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">✂️</div>
+          <h4>Paper Craft Creations</h4>
+          <p>Cutting, folding and sticking to make adorable little crafts.</p>
+        </div>
+        <div class="gallery-card" data-cat="craft">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🧱</div>
+          <h4>Clay Modelling Time</h4>
+          <p>Squishy, sensory fun while building little shapes and figures.</p>
+        </div>
+        <div class="gallery-card" data-cat="songs">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">💃</div>
+          <h4>Action Songs &amp; Dance</h4>
+          <p>Energetic songs with actions to get little bodies moving.</p>
+        </div>
+        <div class="gallery-card" data-cat="songs">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🎼</div>
+          <h4>Nursery Rhyme Time</h4>
+          <p>Classic rhymes that build language and rhythm together.</p>
+        </div>
+        <div class="gallery-card" data-cat="songs">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🥁</div>
+          <h4>Musical Movement Games</h4>
+          <p>Fun games with music that build listening and coordination.</p>
+        </div>
+        <div class="gallery-card" data-cat="stories">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">📚</div>
+          <h4>Storytelling Circle</h4>
+          <p>Cosy story sessions that spark imagination and listening skills.</p>
+        </div>
+        <div class="gallery-card" data-cat="stories">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🖼️</div>
+          <h4>Picture Book Adventures</h4>
+          <p>Exploring colourful picture books together, page by page.</p>
+        </div>
+        <div class="gallery-card" data-cat="stories">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🧸</div>
+          <h4>Puppet Show Stories</h4>
+          <p>Bringing stories to life with friendly puppet characters.</p>
+        </div>
+        <div class="gallery-card" data-cat="games">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🔷</div>
+          <h4>Shape &amp; Colour Sorting</h4>
+          <p>Sorting games that build early thinking and recognition skills.</p>
+        </div>
+        <div class="gallery-card" data-cat="games">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🧠</div>
+          <h4>Memory &amp; Matching Games</h4>
+          <p>Simple games that build memory, focus and confidence.</p>
+        </div>
+        <div class="gallery-card" data-cat="games">
+          <button class="fav-btn" aria-label="Save to favourites" aria-pressed="false">🤍</button>
+          <div class="emoji">🧩</div>
+          <h4>Building Block Fun</h4>
+          <p>Stacking, building and problem-solving through play.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--purple-light);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ SCHEDULE ============ -->
+  <section id="schedule" class="schedule">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">🗓️ A Peek at Class Days</span>
+        <h2>Our Weekly Routine</h2>
+        <p>Every day brings something new and exciting! Tap a day to see a sample routine.</p>
+      </div>
+      <div class="day-tabs" id="dayTabs">
+        <button class="day-btn active" data-day="mon">Mon</button>
+        <button class="day-btn" data-day="tue">Tue</button>
+        <button class="day-btn" data-day="wed">Wed</button>
+        <button class="day-btn" data-day="thu">Thu</button>
+        <button class="day-btn" data-day="fri">Fri</button>
+        <button class="day-btn" data-day="sat">Sat</button>
+      </div>
+      <div class="schedule-display" id="scheduleDisplay">
+        <h3>🌞 Monday</h3>
+        <p>Welcome Circle, Rhyme Time &amp; Letter Fun</p>
+      </div>
+      <p class="schedule-note">✏️ This is a sample weekly routine for illustration — actual timings can be discussed with Ma'am directly.</p>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--cream);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,0 480,90 720,50 C960,10 1200,70 1440,30 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">💬 Happy Families</span>
+        <h2>What Parents Say</h2>
+        <p>A few words from families on their experience with Jain's Classes. (Sample reviews shown for illustration.)</p>
+      </div>
+      <div class="carousel">
+        <div class="carousel-track-wrap">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="testimonial-card">
+              <p class="quote">"My child looks forward to every class! The activities are so much fun, and Ma'am explains things in such a simple way."</p>
+              <p class="person">Aarav's Mom</p>
+              <p class="role">Offline Student, Pune</p>
+              <button class="like-btn" data-likes="12">🤍 Helpful (12)</button>
+            </div>
+            <div class="testimonial-card">
+              <p class="quote">"The online classes are surprisingly interactive. My son actually participates and dances along to the songs!"</p>
+              <p class="person">Ishaan's Dad</p>
+              <p class="role">Online Student</p>
+              <button class="like-btn" data-likes="9">🤍 Helpful (9)</button>
+            </div>
+            <div class="testimonial-card">
+              <p class="quote">"Ma'am is patient and warm, and the easy teaching style really helped my daughter settle into a learning routine."</p>
+              <p class="person">Saanvi's Mom</p>
+              <p class="role">Offline Student, Pune</p>
+              <button class="like-btn" data-likes="15">🤍 Helpful (15)</button>
+            </div>
+            <div class="testimonial-card">
+              <p class="quote">"We love the flexibility of online classes, and the parent updates after each session are a lovely touch."</p>
+              <p class="person">Riya's Parents</p>
+              <p class="role">Online Student</p>
+              <button class="like-btn" data-likes="7">🤍 Helpful (7)</button>
+            </div>
+            <div class="testimonial-card">
+              <p class="quote">"A wonderful, friendly environment for little ones to learn and grow. Highly recommend Jain's Classes!"</p>
+              <p class="person">Vivaan's Mom</p>
+              <p class="role">Offline Student, Pune</p>
+              <button class="like-btn" data-likes="11">🤍 Helpful (11)</button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous testimonial">‹</button>
+          <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" data-index="0" aria-label="Go to testimonial 1"></button>
+            <button class="dot" data-index="1" aria-label="Go to testimonial 2"></button>
+            <button class="dot" data-index="2" aria-label="Go to testimonial 3"></button>
+            <button class="dot" data-index="3" aria-label="Go to testimonial 4"></button>
+            <button class="dot" data-index="4" aria-label="Go to testimonial 5"></button>
+          </div>
+          <button class="carousel-btn" id="nextBtn" aria-label="Next testimonial">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--blue-light);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">❓ Good to Know</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Answers to the questions parents often ask before joining.</p>
+      </div>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-header"><span>What age group do you teach?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>We welcome little learners from Playgroup to UKG, roughly ages 1.5 to 5.5 years.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>Do you offer both online and offline classes?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Yes! Classes are available online (live interactive sessions) and offline (in-person classes in Pune) — choose whichever suits your family best.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>How long is each class?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Class duration is kept appropriate for young attention spans, with a mix of learning and play. Exact timings can be discussed when you enquire.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>Can we try a class before joining?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Yes, a free demo class can be arranged so you and your child can experience the teaching style before enrolling.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>What do we need for online classes?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Just a smartphone, tablet or computer with a stable internet connection and a video calling app — Ma'am will guide you on setup.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>Is prior learning experience needed?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Not at all! Classes are designed to gently introduce children to learning, whatever their starting point.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>How do you handle different learning paces?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>Ma'am gives individual attention and adjusts activities so every child can learn comfortably at their own pace.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header"><span>How can I get more information or enroll?</span><span class="icon">＋</span></button>
+          <div class="accordion-body"><p>You can call, WhatsApp or email us anytime — contact details are at the bottom of this page. We'd love to hear from you!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--cream);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,0 480,90 720,50 C960,10 1200,70 1440,30 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ RATING ============ -->
+  <section class="rating-section">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:0;">
+        <span class="tag-pill">⭐ Quick Feedback</span>
+        <h2>Rate Your Experience</h2>
+        <p>Enjoyed exploring our website? Tap the stars to let us know!</p>
+      </div>
+      <div class="stars" id="starRating">
+        <button class="star-btn" data-value="1" aria-label="Rate 1 star">★</button>
+        <button class="star-btn" data-value="2" aria-label="Rate 2 stars">★</button>
+        <button class="star-btn" data-value="3" aria-label="Rate 3 stars">★</button>
+        <button class="star-btn" data-value="4" aria-label="Rate 4 stars">★</button>
+        <button class="star-btn" data-value="5" aria-label="Rate 5 stars">★</button>
+      </div>
+      <p class="rating-message" id="ratingMessage"></p>
+    </div>
+  </section>
+
+  <div class="divider" style="color:var(--mint-light);"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="currentColor"/></svg></div>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill">📩 Let's Connect</span>
+        <h2>Get in Touch</h2>
+        <p>We'd love to welcome your little one to Jain's Classes!</p>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="parentName">Parent's Name</label>
+            <input type="text" id="parentName" name="parentName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+          </div>
+          <div class="form-group">
+            <label for="childAge">Child's Age (optional)</label>
+            <input type="text" id="childAge" name="childAge" placeholder="e.g. 3 years">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us what you're looking for..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message 💌</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+
+        <div>
+          <div class="info-card">
+            <div class="info-row">
+              <div class="ico">📍</div>
+              <div><h4>Location</h4><p>Pune, Maharashtra</p></div>
+            </div>
+            <div class="info-row">
+              <div class="ico">📞</div>
+              <div><h4>Phone</h4><p>+91 84214 98578</p></div>
+            </div>
+            <div class="info-row">
+              <div class="ico">✉️</div>
+              <div><h4>Email</h4><p>kavitaoswal88@gmail.com</p></div>
+            </div>
+            <div class="info-row">
+              <div class="ico">🖥️</div>
+              <div><h4>Mode of Teaching</h4><p>Online &amp; Offline classes available</p></div>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a href="tel:+918421498578" class="btn btn-primary btn-sm">📞 Call Now</a>
+            <a href="https://wa.me/918421498578" target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp</a>
+            <a href="mailto:kavitaoswal88@gmail.com" class="btn btn-outline btn-sm">✉️ Email Us</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Jain%27s+Classes+Preschool+Pune" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🗺️ Find on Map</a>
+            <button class="btn btn-outline btn-sm" id="saveContactBtn">📇 Save Contact</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo">🎈 Jain's Classes</div>
+      <p style="opacity:.85; max-width:320px;">Pre-school classes in Pune — Online &amp; Offline. Easy teaching, smart methods and happy little learners, with Kavita Jain Ma'am. 🌈</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#activities">Activities</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a class="social-btn" href="https://wa.me/918421498578" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        <button class="social-btn" data-social="Facebook" aria-label="Facebook">📘</button>
+        <button class="social-btn" data-social="Instagram" aria-label="Instagram">📸</button>
+        <button class="social-btn" data-social="YouTube" aria-label="YouTube">▶️</button>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    © 2026 Jain's Classes • Kavita Jain Ma'am — Pune, India. All rights reserved.
+  </div>
+</footer>
+
+<!-- ============ FLOATING TOOLS ============ -->
+<div class="floating-tools">
+  <button class="tool-btn" id="bigTextBtn" aria-pressed="false" title="Toggle big text">🔠</button>
+  <button class="tool-btn" id="nightModeBtn" aria-pressed="false" title="Toggle soft night mode">🌙</button>
+  <button class="tool-btn" id="backToTopBtn" title="Back to top">⬆️</button>
+</div>
+
+<!-- ============ MASCOT ============ -->
+<div class="mascot">
+  <div class="mascot-bubble" id="mascotBubble">Hi there! Click me 🌟</div>
+  <button class="mascot-btn" id="mascotBtn" aria-label="Friendly sun mascot — click for a cheerful message">
+    <div class="mascot-face"><div class="eyes"><span></span><span></span></div><div class="smile"></div></div>
+  </button>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.remove('show'), 2400);
+  }
+
+  /* ===== Mobile menu ===== */
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> navLinks.classList.remove('open'));
+  });
+
+  /* ===== Theme picker ===== */
+  document.querySelectorAll('.theme-dot').forEach(dot=>{
+    dot.addEventListener('click', ()=>{
+      document.body.setAttribute('data-theme', dot.dataset.theme);
+      document.querySelectorAll('.theme-dot').forEach(d=>{
+        d.classList.remove('active');
+        d.setAttribute('aria-pressed','false');
+      });
+      dot.classList.add('active');
+      dot.setAttribute('aria-pressed','true');
+      showToast('Colour theme updated! 🎨');
+    });
+  });
+
+  /* ===== Read more (About) ===== */
+  const readMoreBtn = document.getElementById('readMoreBtn');
+  const aboutExtra = document.getElementById('aboutExtra');
+  readMoreBtn.addEventListener('click', ()=>{
+    const open = aboutExtra.classList.toggle('open');
+    readMoreBtn.textContent = open ? 'Read Less ☝️' : 'Read More 👇';
+    readMoreBtn.setAttribute('aria-expanded', open);
+  });
+
+  /* ===== Tabs (Approach) ===== */
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>{
+        b.classList.remove('active');
+        b.setAttribute('aria-selected','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(p=>{
+        p.classList.toggle('active', p.dataset.panel === btn.dataset.tab);
+      });
+    });
+  });
+
+  /* ===== Generic accordions (Approach + FAQ) ===== */
+  document.querySelectorAll('.accordion-header').forEach(header=>{
+    header.addEventListener('click', ()=>{
+      const item = header.closest('.accordion-item');
+      item.classList.toggle('open');
+    });
+  });
+
+  /* ===== Program "Know More" toggles ===== */
+  document.querySelectorAll('.program-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const extra = btn.nextElementSibling;
+      const open = extra.classList.toggle('open');
+      btn.textContent = open ? 'Show Less 🙈' : 'Know More 👀';
+      btn.setAttribute('aria-expanded', open);
+    });
+  });
+
+  /* ===== Activity filters ===== */
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=> b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-card').forEach(card=>{
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ===== Favourite hearts ===== */
+  document.querySelectorAll('.fav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const active = btn.classList.toggle('active');
+      btn.textContent = active ? '❤️' : '🤍';
+      btn.setAttribute('aria-pressed', active);
+      if(active) showToast('Added to favourites! ❤️');
+    });
+  });
+
+  /* ===== Weekly schedule ===== */
+  const scheduleData = {
+    mon: {title:'🌞 Monday', text:'Welcome Circle, Rhyme Time & Letter Fun'},
+    tue: {title:'🌟 Tuesday', text:'Story Time, Number Games & Craft'},
+    wed: {title:'🎶 Wednesday', text:'Music & Movement, Shape Play & Group Activity'},
+    thu: {title:'🎤 Thursday', text:'Show &amp; Tell, Art Time & Puzzle Fun'},
+    fri: {title:'🎨 Friday', text:'Recap Games, Creative Play & Free Activity'},
+    sat: {title:'🎉 Saturday', text:'Fun Wrap-Up — Songs, Games & a Surprise Activity'}
+  };
+  const scheduleDisplay = document.getElementById('scheduleDisplay');
+  document.querySelectorAll('.day-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.day-btn').forEach(b=> b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = scheduleData[btn.dataset.day];
+      scheduleDisplay.innerHTML = `<h3>${data.title}</h3><p>${data.text}</p>`;
+    });
+  });
+
+  /* ===== Testimonial carousel ===== */
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('.dot');
+  const slides = document.querySelectorAll('.testimonial-card');
+  let current = 0;
+  function goToSlide(index){
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d,i)=> d.classList.toggle('active', i === current));
+  }
+  document.getElementById('prevBtn').addEventListener('click', ()=> goToSlide(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', ()=> goToSlide(current + 1));
+  dots.forEach(dot=> dot.addEventListener('click', ()=> goToSlide(parseInt(dot.dataset.index,10))));
+
+  /* ===== Like buttons ===== */
+  document.querySelectorAll('.like-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      let likes = parseInt(btn.dataset.likes,10);
+      const liked = btn.classList.toggle('liked');
+      likes += liked ? 1 : -1;
+      btn.dataset.likes = likes;
+      btn.textContent = (liked ? '❤️ Helpful (' : '🤍 Helpful (') + likes + ')';
+    });
+  });
+
+  /* ===== Star rating ===== */
+  const ratingMessages = {
+    1:'Thanks for letting us know — we will keep improving! 💛',
+    2:'Thanks for your feedback! 💛',
+    3:'Thank you! Glad you stopped by. 😊',
+    4:'Yay, thank you so much! 🌟',
+    5:'Wonderful! Thank you for the 5 stars! 🎉'
+  };
+  const stars = document.querySelectorAll('.star-btn');
+  const ratingMessage = document.getElementById('ratingMessage');
+  stars.forEach(star=>{
+    star.addEventListener('click', ()=>{
+      const value = parseInt(star.dataset.value,10);
+      stars.forEach(s=> s.classList.toggle('selected', parseInt(s.dataset.value,10) <= value));
+      ratingMessage.textContent = ratingMessages[value];
+    });
+  });
+
+  /* ===== Contact form ===== */
+  const contactForm = document.getElementById('contactForm');
+  const formMsg = document.getElementById('formMsg');
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('parentName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const age = document.getElementById('childAge').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if(!name || !phone){
+      formMsg.textContent = 'Please fill in your name and phone number. 🙂';
+      return;
+    }
+    const subject = encodeURIComponent("New enquiry - Jain's Classes");
+    const body = encodeURIComponent(
+      `Parent's Name: ${name}\nPhone: ${phone}\nChild's Age: ${age || '-'}\nMessage: ${message || '-'}`
+    );
+    window.location.href = `mailto:kavitaoswal88@gmail.com?subject=${subject}&body=${body}`;
+    formMsg.textContent = "Thanks! Your email app should open now — see you soon! 💌";
+    contactForm.reset();
+  });
+
+  /* ===== Save contact (vCard) ===== */
+  document.getElementById('saveContactBtn').addEventListener('click', ()=>{
+    const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:Kavita Jain - Jain's Classes\nORG:Jain's Classes\nTEL;TYPE=CELL:+918421498578\nEMAIL:kavitaoswal88@gmail.com\nADR:;;Pune;;;;India\nNOTE:Pre-School Classes - Online and Offline\nEND:VCARD";
+    const blob = new Blob([vcard], {type:'text/vcard'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'JainsClasses.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Contact saved! 📇');
+  });
+
+  /* ===== Social placeholders ===== */
+  document.querySelectorAll('.social-btn[data-social]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      showToast(`${btn.dataset.social} page coming soon! Stay tuned. ✨`);
+    });
+  });
+
+  /* ===== Floating tools ===== */
+  const bigTextBtn = document.getElementById('bigTextBtn');
+  bigTextBtn.addEventListener('click', ()=>{
+    const active = document.body.classList.toggle('big-text');
+    bigTextBtn.classList.toggle('active', active);
+    bigTextBtn.setAttribute('aria-pressed', active);
+    showToast(active ? 'Big text mode on! 🔠' : 'Big text mode off.');
+  });
+
+  const nightModeBtn = document.getElementById('nightModeBtn');
+  nightModeBtn.addEventListener('click', ()=>{
+    const active = document.body.classList.toggle('night-mode');
+    nightModeBtn.classList.toggle('active', active);
+    nightModeBtn.setAttribute('aria-pressed', active);
+    nightModeBtn.textContent = active ? '☀️' : '🌙';
+    showToast(active ? 'Soft night mode on! 🌙' : 'Bright mode on! ☀️');
+  });
+
+  document.getElementById('backToTopBtn').addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ===== Mascot ===== */
+  const mascotBtn = document.getElementById('mascotBtn');
+  const mascotBubble = document.getElementById('mascotBubble');
+  const mascotMessages = [
+    "You're doing great! 🌟",
+    "Learning is fun! 🎈",
+    "Smile, it's a great day! 😊",
+    "Pre-school is awesome! 🧸",
+    "Curious minds grow big! 🌱",
+    "Keep exploring! 🔍",
+    "You're a star! ⭐",
+    "Happy learning! 📚"
+  ];
+  let bubbleShown = true;
+  mascotBtn.addEventListener('click', ()=>{
+    const msg = mascotMessages[Math.floor(Math.random()*mascotMessages.length)];
+    mascotBubble.textContent = msg;
+    mascotBubble.classList.add('show');
+  });
+  // hide initial bubble after a while
+  setTimeout(()=> mascotBubble.classList.remove('show'), 4000);
+})();
+</script>
+</body>
+</html>
